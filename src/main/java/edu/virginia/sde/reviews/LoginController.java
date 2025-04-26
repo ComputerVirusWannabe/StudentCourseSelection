@@ -8,7 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.event.ActionEvent;  // Make sure to import ActionEvent
+import javafx.event.ActionEvent;
 
 import java.io.IOException;
 
@@ -41,7 +41,6 @@ public class LoginController {
 
         if (db.validateUser(user, pass)) {
             errorLabel.setText("Login successful!");
-            // Switch to Course Search Scene (see code below)
             try {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/CourseSearch.fxml"));
                 Parent root = fxmlLoader.load();
@@ -59,7 +58,7 @@ public class LoginController {
         }
     }
 
-    // Change MouseEvent to ActionEvent
+    // event handler
     @FXML
     public void handleCreateAccount(ActionEvent event) {
         String user = usernameField.getText().trim();
@@ -77,16 +76,14 @@ public class LoginController {
         }
     }
 
-    // Change MouseEvent to ActionEvent
+    // handle exit
     @FXML
     public void handleExit(ActionEvent event) {
-        // Ensure the stage is accessible via the event source, in case usernameField.getScene() is not set
         Stage stage = (Stage) usernameField.getScene().getWindow();
         if (stage != null) {
             stage.close();
         } else {
-            // Handle the case where stage is not found (e.g., the window hasn't been created yet)
-            System.exit(0); // Forcefully exit the application if the stage is not available
+            System.exit(0);
         }
     }
 }

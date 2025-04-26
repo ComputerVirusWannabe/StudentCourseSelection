@@ -9,7 +9,6 @@ public class User {
         this.password = password;
     }
 
-    // Getters
     public String getUsername() { return username; }
     public String getPassword() { return password; }
 
