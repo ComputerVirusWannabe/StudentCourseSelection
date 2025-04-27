@@ -1,6 +1,8 @@
 package edu.virginia.sde.reviews;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DatabaseManager {
 
@@ -10,9 +12,17 @@ public class DatabaseManager {
     private DatabaseManager() {
         try (Connection conn = DriverManager.getConnection(DB_URL);
              Statement stmt = conn.createStatement()) {
+            // Create users table
             stmt.executeUpdate("CREATE TABLE IF NOT EXISTS users (" +
                     "username TEXT PRIMARY KEY, " +
                     "password TEXT NOT NULL)");
+
+            // Create courses table
+            stmt.executeUpdate("CREATE TABLE IF NOT EXISTS courses (" +
+                    "subject TEXT NOT NULL, " +
+                    "number TEXT NOT NULL, " +
+                    "title TEXT NOT NULL, " +
+                    "rating TEXT)");
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -48,15 +58,41 @@ public class DatabaseManager {
         }
     }
 
-    public void createUser(String username, String password) {
+    public boolean createUser(String username, String password) {
         try (Connection conn = DriverManager.getConnection(DB_URL);
              PreparedStatement stmt = conn.prepareStatement("INSERT INTO users (username, password) VALUES (?, ?)")) {
             stmt.setString(1, username);
             stmt.setString(2, password);
             stmt.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+
+    public List<Course> getAllCourses() {
+        List<Course> courses = new ArrayList<>();
+        String query = "SELECT subject, number, title, rating FROM courses";
+
+        try (Connection conn = DriverManager.getConnection(DB_URL);
+             PreparedStatement stmt = conn.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                String subject = rs.getString("subject");
+                String number = rs.getString("number");
+                String title = rs.getString("title");
+                String rating = rs.getString("rating");
+
+                courses.add(new Course(subject, number, title, rating));
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
+        return courses;
     }
 
 

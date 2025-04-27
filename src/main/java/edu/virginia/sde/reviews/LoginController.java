@@ -42,6 +42,7 @@ public class LoginController {
         if (db.validateUser(user, pass)) {
             errorLabel.setText("Login successful!");
             try {
+                System.out.println(getClass().getResource("/edu/virginia/sde/reviews/CourseSearch.fxml"));
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/CourseSearch.fxml"));
                 Parent root = fxmlLoader.load();
                 Stage stage = (Stage) usernameField.getScene().getWindow();
@@ -50,7 +51,7 @@ public class LoginController {
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
-                errorLabel.setText("Error loading Course Search.");
+                errorLabel.setText("Error loading Course Search ");
             }
 
         } else {
@@ -71,9 +72,14 @@ public class LoginController {
         } else if (db.userExists(user)) {
             errorLabel.setText("Username already exists.");
         } else {
-            db.createUser(user, pass);
-            errorLabel.setText("Account created! Please log in.");
+            if (db.createUser(user, pass)) {
+                errorLabel.setText("Account created! Please log in.");
+            } else {
+                errorLabel.setText("Failed to create account. Try again.");
+            }
         }
+
+
     }
 
     // handle exit
