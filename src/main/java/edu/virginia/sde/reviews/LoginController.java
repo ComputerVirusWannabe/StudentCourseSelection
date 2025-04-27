@@ -23,7 +23,6 @@ public class LoginController {
 
     private final DatabaseManager db = DatabaseManager.getInstance();
 
-    // Change MouseEvent to ActionEvent
     @FXML
     public void handleLogin(ActionEvent event) {
         String user = usernameField.getText().trim();
@@ -42,7 +41,7 @@ public class LoginController {
         if (db.validateUser(user, pass)) {
             errorLabel.setText("Login successful!");
             try {
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/CourseSearch.fxml"));
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/courseSearch.fxml"));
                 Parent root = fxmlLoader.load();
                 Stage stage = (Stage) usernameField.getScene().getWindow();
                 stage.setScene(new Scene(root));
@@ -58,7 +57,6 @@ public class LoginController {
         }
     }
 
-    // event handler
     @FXML
     public void handleCreateAccount(ActionEvent event) {
         String user = usernameField.getText().trim();
@@ -76,7 +74,6 @@ public class LoginController {
         }
     }
 
-    // handle exit
     @FXML
     public void handleExit(ActionEvent event) {
         Stage stage = (Stage) usernameField.getScene().getWindow();

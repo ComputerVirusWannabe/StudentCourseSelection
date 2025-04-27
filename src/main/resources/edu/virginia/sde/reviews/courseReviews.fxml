@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+
+<VBox spacing="15" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.virginia.sde.reviews.CourseReviewController"
+      prefWidth="700" prefHeight="600">
+
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+
+    <!-- Course Header -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="courseHeaderLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Label text="Average Rating:" style="-fx-font-weight: bold;"/>
+        <Label fx:id="averageRatingLabel" style="-fx-font-weight: bold;"/>
+    </HBox>
+
+
+    <!-- Separator -->
+    <Separator/>
+
+
+    <!-- Review List -->
+    <Label text="Course Reviews:" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+
+    <TableView fx:id="reviewTableView" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="ratingColumn" text="Rating" prefWidth="80"/>
+            <TableColumn fx:id="timestampColumn" text="Date" prefWidth="150"/>
+            <TableColumn fx:id="commentColumn" text="Comment" prefWidth="400"/>
+        </columns>
+    </TableView>
+
+
+    <!-- User's Review Section -->
+    <TitledPane fx:id="userReviewPane" text="Your Review" expanded="false">
+        <VBox spacing="10">
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="NEVER" minWidth="80"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+
+                <Label text="Rating:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <RadioButton fx:id="rating1" text="1" toggleGroup="$ratingGroup"/>
+                    <RadioButton fx:id="rating2" text="2" toggleGroup="$ratingGroup"/>
+                    <RadioButton fx:id="rating3" text="3" toggleGroup="$ratingGroup"/>
+                    <RadioButton fx:id="rating4" text="4" toggleGroup="$ratingGroup"/>
+                    <RadioButton fx:id="rating5" text="5" toggleGroup="$ratingGroup"/>
+                    <fx:define>
+                        <ToggleGroup fx:id="ratingGroup"/>
+                    </fx:define>
+                </HBox>
+
+
+                <Label text="Comment:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextArea fx:id="commentArea" prefHeight="100" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="submitButton" text="Submit Review" onAction="#handleSubmitReview"/>
+                <Button fx:id="editButton" text="Edit Review" onAction="#handleEditReview"/>
+                <Button fx:id="deleteButton" text="Delete Review" onAction="#handleDeleteReview"/>
+            </HBox>
+        </VBox>
+    </TitledPane>
+
+
+    <!-- Status and Navigation -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="statusLabel" textFill="blue" HBox.hgrow="ALWAYS"/>
+        <Button text="Back to Course Search" onAction="#handleBackToSearch"/>
+    </HBox>
+</VBox>
+
