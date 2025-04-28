@@ -28,22 +28,24 @@ public class DatabaseManager {
         try (Connection conn = DriverManager.getConnection(DB_URL);
              Statement stmt = conn.createStatement()) {
 
-
+            // Create users table
             stmt.execute(
                     "CREATE TABLE IF NOT EXISTS users (" +
                             "username TEXT PRIMARY KEY, " +
                             "password TEXT NOT NULL)"
             );
 
-
+            // Create courses table with uniqueness constraint
             stmt.execute(
                     "CREATE TABLE IF NOT EXISTS courses (" +
                             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                             "department TEXT NOT NULL, " +
                             "course_number TEXT NOT NULL, " +
-                            "course_name TEXT NOT NULL)"
+                            "course_name TEXT NOT NULL, " +
+                            "UNIQUE(department, course_number, course_name))"
             );
 
+            // Create reviews table
             stmt.execute(
                     "CREATE TABLE IF NOT EXISTS reviews (" +
                             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -56,7 +58,6 @@ public class DatabaseManager {
                             "FOREIGN KEY (course_id) REFERENCES courses(id), " +
                             "UNIQUE(username, course_id))"
             );
-
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -161,12 +162,18 @@ public class DatabaseManager {
 
 
     public boolean addCourse(String department, String courseNumber, String courseName) {
-        String sql = "INSERT INTO courses (department, course_number, course_name) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO courses (department, course_number, course_name) VALUES (?,? ,?)";
 
 
         try (Connection conn = DriverManager.getConnection(DB_URL);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
+            if (department == null || department.isEmpty() ||
+                    courseNumber == null || courseNumber.isEmpty() ||
+                    courseName == null || courseName.isEmpty()) {
+                System.err.println("Error: One or more input values are null or empty.");
+                return false;
+            }
 
             pstmt.setString(1, department);
             pstmt.setString(2, courseNumber);
@@ -174,6 +181,8 @@ public class DatabaseManager {
 
 
             int rowsAffected = pstmt.executeUpdate();
+            System.out.println("Rows inserted: " + rowsAffected); // Debug log
+
             return rowsAffected > 0;
 
 
@@ -475,5 +484,28 @@ public class DatabaseManager {
 
 
         return reviews;
+    }
+
+    public void printTableInfo() {
+        String sql = "PRAGMA table_info(courses)";
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:coursereviews.db");
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+
+            System.out.println("Table Info for 'courses':");
+            while (rs.next()) {
+                int cid = rs.getInt("cid");
+                String name = rs.getString("name");
+                String type = rs.getString("type");
+                int notnull = rs.getInt("notnull");
+                String dfltValue = rs.getString("dflt_value");
+                int pk = rs.getInt("pk");
+
+                System.out.printf("cid: %d, name: %s, type: %s, notnull: %d, dflt_value: %s, pk: %d%n",
+                        cid, name, type, notnull, dfltValue, pk);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

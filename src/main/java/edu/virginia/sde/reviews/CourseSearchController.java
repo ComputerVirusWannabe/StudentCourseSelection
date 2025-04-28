@@ -71,8 +71,6 @@ public class CourseSearchController implements Initializable {
 
 
         loadCourses();
-
-
         loadDepartments();
 
 
@@ -143,7 +141,7 @@ public class CourseSearchController implements Initializable {
 
 
         if (selectedDepartment == null || selectedDepartment.isEmpty()) {
-            statusLabel.setText("Please select a department to filter");
+            statusLabel.setText("Please select a mnemonic to filter");
             return;
         }
 
@@ -154,7 +152,7 @@ public class CourseSearchController implements Initializable {
 
 
         courseTableView.setItems(filteredCourses);
-        statusLabel.setText("Filtered by department: " + selectedDepartment);
+        statusLabel.setText("Filtered by mnemonic: " + selectedDepartment);
     }
 
 
@@ -259,7 +257,7 @@ public class CourseSearchController implements Initializable {
     @FXML
     public void handleMyReviews(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/MyReviews.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/myReviews.fxml"));
             Parent root = loader.load();
 
 
@@ -283,7 +281,7 @@ public class CourseSearchController implements Initializable {
     @FXML
     public void handleAddCourse(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/AddCourse.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/addCourse.fxml"));
             Parent root = loader.load();
 
 
@@ -305,7 +303,6 @@ public class CourseSearchController implements Initializable {
             statusLabel.setText("Error opening add course form.");
         }
     }
-
 
     public void refreshCourses() {
         loadCourses();
