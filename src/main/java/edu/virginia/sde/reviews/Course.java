@@ -72,7 +72,7 @@ public class Course {
 
 
     public String getCourseCode() {
-        return department + " " + courseNumber;
+        return courseNumber;
     }
 
 

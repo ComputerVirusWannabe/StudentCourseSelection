@@ -281,7 +281,7 @@ public class CourseSearchController implements Initializable {
     @FXML
     public void handleAddCourse(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/addCourse.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/addCourses.fxml"));
             Parent root = loader.load();
 
 
@@ -307,5 +307,6 @@ public class CourseSearchController implements Initializable {
     public void refreshCourses() {
         loadCourses();
     }
+
 }
 

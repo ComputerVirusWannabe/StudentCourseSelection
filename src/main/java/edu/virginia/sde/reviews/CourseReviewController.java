@@ -131,6 +131,7 @@ public class CourseReviewController implements Initializable {
     }
 
 
+
     private void checkUserReview() {
         userReview = db.getUserReviewForCourse(loggedInUser, currentCourse.getId());
 
