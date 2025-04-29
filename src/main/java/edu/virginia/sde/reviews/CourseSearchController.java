@@ -72,15 +72,6 @@ public class CourseSearchController implements Initializable {
 
         loadCourses();
         loadDepartments();
-
-
-        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue != null && !newValue.isEmpty()) {
-                handleSearch(null);
-            } else {
-                courseTableView.setItems(allCourses);
-            }
-        });
     }
 
 
@@ -177,13 +168,13 @@ public class CourseSearchController implements Initializable {
 
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/CourseReview.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/courseReviews.fxml"));
             Parent root = loader.load();
 
 
             CourseReviewController controller = loader.getController();
-            controller.setLoggedInUser(loggedInUser);
             controller.setCourse(selectedCourse);
+            controller.setLoggedInUser(loggedInUser);
 
 
             Stage stage = (Stage) courseTableView.getScene().getWindow();
