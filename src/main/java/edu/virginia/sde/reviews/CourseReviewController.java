@@ -95,7 +95,7 @@ public class CourseReviewController implements Initializable {
 
     public void setCourse(Course course) {
         this.currentCourse = course;
-        courseHeaderLabel.setText(course.getCourseCode() + ": " + course.getCourseName());
+        courseHeaderLabel.setText(course.getDepartment() + " " + course.getCourseCode() + ": " + course.getCourseName());
 
 
         loadCourseReviews();

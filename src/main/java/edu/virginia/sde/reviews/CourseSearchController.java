@@ -200,6 +200,14 @@ public class CourseSearchController implements Initializable {
             return;
         }
 
+        Review existingReview = db.getUserReviewForCourse(loggedInUser, selectedCourse.getId());
+        if (existingReview != null) {
+            statusLabel.setText("You have already reviewed this course. You can edit your review from the course view.");
+            // Optional: disable the button that triggered this
+            ((Button) event.getSource()).setDisable(true);
+            return;
+        }
+
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/courseReviews.fxml"));

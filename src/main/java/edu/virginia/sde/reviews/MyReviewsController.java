@@ -161,13 +161,14 @@ public class MyReviewsController implements Initializable {
                 return;
             }
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/CourseReview.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/courseReviews.fxml"));
             Parent root = loader.load();
 
 
             CourseReviewController controller = loader.getController();
-            controller.setLoggedInUser(loggedInUser);
             controller.setCourse(course);
+            controller.setLoggedInUser(loggedInUser);
+
 
 
             Stage stage = (Stage) myReviewsTableView.getScene().getWindow();

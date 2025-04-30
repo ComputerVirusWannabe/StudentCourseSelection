@@ -138,7 +138,7 @@ public class DatabaseManager {
 
 
     public boolean courseExists(String department, String courseNumber, String courseName) {
-        String sql = "SELECT id FROM courses WHERE department = ? AND course_number = ? AND course_name = ?";
+        String sql = "SELECT id FROM courses WHERE department = ? AND course_number = ? AND course_name = ? COLLATE NOCASE";
 
 
         try (Connection conn = DriverManager.getConnection(DB_URL);
