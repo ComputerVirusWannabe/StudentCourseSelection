@@ -49,6 +49,9 @@
     <TitledPane fx:id="userReviewPane" text="Your Review" expanded="false">
         <VBox spacing="10">
             <GridPane hgap="10" vgap="10">
+                <fx:define>
+                    <ToggleGroup fx:id="ratingGroup"/>
+                </fx:define>
                 <columnConstraints>
                     <ColumnConstraints hgrow="NEVER" minWidth="80"/>
                     <ColumnConstraints hgrow="ALWAYS"/>
@@ -62,9 +65,6 @@
                     <RadioButton fx:id="rating3" text="3" toggleGroup="$ratingGroup"/>
                     <RadioButton fx:id="rating4" text="4" toggleGroup="$ratingGroup"/>
                     <RadioButton fx:id="rating5" text="5" toggleGroup="$ratingGroup"/>
-                    <fx:define>
-                        <ToggleGroup fx:id="ratingGroup"/>
-                    </fx:define>
                 </HBox>
 
 

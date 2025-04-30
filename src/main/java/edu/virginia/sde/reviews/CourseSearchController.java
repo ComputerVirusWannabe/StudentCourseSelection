@@ -202,13 +202,13 @@ public class CourseSearchController implements Initializable {
 
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/CourseReview.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/courseReviews.fxml"));
             Parent root = loader.load();
 
 
             CourseReviewController controller = loader.getController();
-            controller.setLoggedInUser(loggedInUser);
             controller.setCourse(selectedCourse);
+            controller.setLoggedInUser(loggedInUser);
             controller.showAddReviewPanel();
 
 
@@ -228,7 +228,7 @@ public class CourseSearchController implements Initializable {
     @FXML
     public void handleBackToLogin(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/Login.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/login.fxml"));
             Parent root = loader.load();
 
 

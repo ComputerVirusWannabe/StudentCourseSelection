@@ -314,7 +314,7 @@ public class CourseReviewController implements Initializable {
     @FXML
     public void handleBackToSearch(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/CourseSearch.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/courseSearch.fxml"));
             Parent root = loader.load();
 
 

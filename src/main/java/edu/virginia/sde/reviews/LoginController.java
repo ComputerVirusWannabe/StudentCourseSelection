@@ -43,6 +43,10 @@ public class LoginController {
             try {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/courseSearch.fxml"));
                 Parent root = fxmlLoader.load();
+
+                CourseSearchController controller = fxmlLoader.getController();
+                controller.setLoggedInUser(user);
+
                 Stage stage = (Stage) usernameField.getScene().getWindow();
                 stage.setScene(new Scene(root));
                 stage.setTitle("Course Search");
