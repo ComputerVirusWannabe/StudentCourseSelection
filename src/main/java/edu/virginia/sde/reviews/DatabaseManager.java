@@ -24,7 +24,9 @@ public class DatabaseManager {
     }
 
 
-    private void initializeDatabase() {
+
+
+    private void initializeDatabase1() {
         try (Connection conn = DriverManager.getConnection(DB_URL);
              Statement stmt = conn.createStatement()) {
 
@@ -44,6 +46,80 @@ public class DatabaseManager {
                             "course_name TEXT NOT NULL, " +
                             "UNIQUE(department, course_number, course_name))"
             );
+
+            // Add courseID column if it doesn't exist
+            stmt.execute("ALTER TABLE courses ADD COLUMN courseID INTEGER UNIQUE");
+
+            // Populate courseID with unique values if the table already has data
+            stmt.execute(
+                    "UPDATE courses SET courseID = id WHERE courseID IS NULL"
+            );
+
+            // Create reviews table
+            stmt.execute(
+                    "CREATE TABLE IF NOT EXISTS reviews (" +
+                            "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                            "username TEXT NOT NULL, " +
+                            "course_id INTEGER NOT NULL, " +
+                            "rating INTEGER NOT NULL, " +
+                            "comment TEXT, " +
+                            "timestamp TIMESTAMP NOT NULL, " +
+                            "FOREIGN KEY (username) REFERENCES users(username), " +
+                            "FOREIGN KEY (course_id) REFERENCES courses(id), " +
+                            "UNIQUE(username, course_id))"
+            );
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            System.err.println("Error initializing database: " + e.getMessage());
+        }
+    }
+
+    private void initializeDatabase() {
+        try (Connection conn = DriverManager.getConnection(DB_URL);
+             Statement stmt = conn.createStatement()) {
+
+            // Create users table
+            stmt.execute(
+                    "CREATE TABLE IF NOT EXISTS users (" +
+                            "username TEXT PRIMARY KEY, " +
+                            "password TEXT NOT NULL)"
+            );
+
+            // Check if the 'courseID' column exists
+            ResultSet rs = stmt.executeQuery("PRAGMA table_info(courses)");
+            boolean courseIdExists = false;
+            while (rs.next()) {
+                if ("courseID".equalsIgnoreCase(rs.getString("name"))) {
+                    courseIdExists = true;
+                    break;
+                }
+            }
+
+            if (!courseIdExists) {
+                // Recreate the courses table with the courseID column
+                stmt.execute(
+                        "CREATE TABLE IF NOT EXISTS courses_new (" +
+                                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                                "department TEXT NOT NULL, " +
+                                "course_number TEXT NOT NULL, " +
+                                "course_name TEXT NOT NULL, " +
+                                "courseID INTEGER UNIQUE, " +
+                                "UNIQUE(department, course_number, course_name))"
+                );
+
+                // Copy data from the old table to the new table
+                stmt.execute(
+                        "INSERT INTO courses_new (id, department, course_number, course_name, courseID) " +
+                                "SELECT id, department, course_number, course_name, id FROM courses"
+                );
+
+                // Drop the old table
+                stmt.execute("DROP TABLE courses");
+
+                // Rename the new table to the original name
+                stmt.execute("ALTER TABLE courses_new RENAME TO courses");
+            }
 
             // Create reviews table
             stmt.execute(

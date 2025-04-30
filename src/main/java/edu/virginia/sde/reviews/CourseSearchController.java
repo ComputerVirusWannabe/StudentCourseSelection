@@ -55,6 +55,8 @@ public class CourseSearchController implements Initializable {
     @FXML
     private Label statusLabel;
 
+    @FXML
+    private TableColumn<Course, Integer> courseIdColumn;
 
     private final DatabaseManager db = DatabaseManager.getInstance();
     private ObservableList<Course> allCourses;
@@ -64,7 +66,7 @@ public class CourseSearchController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        courseCodeColumn.setCellValueFactory(new PropertyValueFactory<>("courseCode"));
+        courseIdColumn.setCellValueFactory(new PropertyValueFactory<>("id"));;
         courseNameColumn.setCellValueFactory(new PropertyValueFactory<>("courseName"));
         departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
         ratingColumn.setCellValueFactory(new PropertyValueFactory<>("averageRating"));
