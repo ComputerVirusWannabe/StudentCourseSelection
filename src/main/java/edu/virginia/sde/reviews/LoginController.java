@@ -23,7 +23,6 @@ public class LoginController {
 
     private final DatabaseManager db = DatabaseManager.getInstance();
 
-    // Change MouseEvent to ActionEvent
     @FXML
     public void handleLogin(ActionEvent event) {
         String user = usernameField.getText().trim();
@@ -42,16 +41,19 @@ public class LoginController {
         if (db.validateUser(user, pass)) {
             errorLabel.setText("Login successful!");
             try {
-                System.out.println(getClass().getResource("/edu/virginia/sde/reviews/CourseSearch.fxml"));
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/CourseSearch.fxml"));
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/edu/virginia/sde/reviews/courseSearch.fxml"));
                 Parent root = fxmlLoader.load();
+
+                CourseSearchController controller = fxmlLoader.getController();
+                controller.setLoggedInUser(user);
+
                 Stage stage = (Stage) usernameField.getScene().getWindow();
                 stage.setScene(new Scene(root));
                 stage.setTitle("Course Search");
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
-                errorLabel.setText("Error loading Course Search ");
+                errorLabel.setText("Error loading Course Search.");
             }
 
         } else {
@@ -59,7 +61,6 @@ public class LoginController {
         }
     }
 
-    // event handler
     @FXML
     public void handleCreateAccount(ActionEvent event) {
         String user = usernameField.getText().trim();
@@ -72,17 +73,11 @@ public class LoginController {
         } else if (db.userExists(user)) {
             errorLabel.setText("Username already exists.");
         } else {
-            if (db.createUser(user, pass)) {
-                errorLabel.setText("Account created! Please log in.");
-            } else {
-                errorLabel.setText("Failed to create account. Try again.");
-            }
+            db.createUser(user, pass);
+            errorLabel.setText("Account created! Please log in.");
         }
-
-
     }
 
-    // handle exit
     @FXML
     public void handleExit(ActionEvent event) {
         Stage stage = (Stage) usernameField.getScene().getWindow();

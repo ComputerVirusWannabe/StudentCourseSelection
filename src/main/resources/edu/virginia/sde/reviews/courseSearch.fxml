@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" alignment="CENTER" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.virginia.sde.reviews.CourseSearchController"
+      prefWidth="600" prefHeight="500">
+
+    <Label text="Course Search" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="searchField" promptText="Enter course" maxWidth="300"/>
+        <Button text="Search" onAction="#handleSearch"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER">
+        <ComboBox fx:id="filterComboBox" promptText="Filter by mnemonic" maxWidth="150"/>
+        <Button text="Apply Filter" onAction="#handleFilter"/>
+        <Button text="Clear Filter/Search" onAction="#handleClearFilter"/>
+    </HBox>
+
+    <TableView fx:id="courseTableView" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="courseCodeColumn" text="Course Code" prefWidth="120"/>
+            <TableColumn fx:id="courseNameColumn" text="Course Name" prefWidth="200"/>
+            <TableColumn fx:id="departmentColumn" text="Mnemonic" prefWidth="120"/>
+            <TableColumn fx:id="ratingColumn" text="Rating" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="View Course" onAction="#handleViewCourse"/>
+        <Button text="Add Course" onAction="#handleAddCourse"/>
+        <Button text="Write a Review" onAction="#handleWriteReview"/>
+    </HBox>
+
+    <Label fx:id="addCourseStatusLabel" textFill="red"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="My Reviews" onAction="#handleMyReviews"/>
+        <Button text="Log Out" onAction="#handleBackToLogin"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" textFill="blue"/>
+</VBox>

@@ -1,56 +1,102 @@
 package edu.virginia.sde.reviews;
 
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
+
+import java.util.Objects;
+
 
 public class Course {
-    private final StringProperty subject;
-    private final StringProperty number;
-    private final StringProperty title;
-    private final StringProperty rating;
+    private int id;
+    private String department;
+    private String courseNumber;
+    private String courseName;
+    private Double averageRating;
 
-    public Course(String subject, String number, String title, String rating) {
-        this.subject = new SimpleStringProperty(subject);
-        this.number = new SimpleStringProperty(number);
-        this.title = new SimpleStringProperty(title);
-        this.rating = new SimpleStringProperty(rating);
+
+    public Course(int id, String department, String courseNumber, String courseName, Double averageRating) {
+        this.id = id;
+        this.department = department;
+        this.courseNumber = courseNumber;
+        this.courseName = courseName;
+        this.averageRating = averageRating;
     }
 
-    public StringProperty subjectProperty() {
-        return subject;
+
+    public int getId() {
+        return id;
     }
 
-    public StringProperty numberProperty() {
-        return number;
+
+    public void setId(int id) {
+        this.id = id;
     }
 
-    public StringProperty titleProperty() {
-        return title;
+
+    public String getDepartment() {
+        return department;
     }
 
-    public StringProperty ratingProperty() {
-        return rating;
+
+    public void setDepartment(String department) {
+        this.department = department;
     }
 
-    public String getSubject() {
-        return subject.get();
+
+    public String getCourseNumber() {
+        return courseNumber;
     }
 
-    public String getNumber() {
-        return number.get();
+
+    public void setCourseNumber(String courseNumber) {
+        this.courseNumber = courseNumber;
     }
 
-    public String getTitle() {
-        return title.get();
+
+    public String getCourseName() {
+        return courseName;
     }
 
-    public String getRating() {
-        return rating.get();
+
+    public void setCourseName(String courseName) {
+        this.courseName = courseName;
     }
 
-    public boolean matchesSearch(String query) {
-        return getSubject().toLowerCase().contains(query) ||
-                getNumber().toLowerCase().contains(query) ||
-                getTitle().toLowerCase().contains(query);
+
+    public Double getAverageRating() {
+        return averageRating;
+    }
+
+
+    public void setAverageRating(Double averageRating) {
+        this.averageRating = averageRating;
+    }
+
+
+    public String getCourseCode() {
+        return courseNumber;
+    }
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Course course = (Course) o;
+        return id == course.id &&
+                Objects.equals(department, course.department) &&
+                Objects.equals(courseNumber, course.courseNumber) &&
+                Objects.equals(courseName, course.courseName);
+    }
+
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, department, courseNumber, courseName);
+    }
+
+
+    @Override
+    public String toString() {
+        return department + " " + courseNumber + ": " + courseName;
     }
 }
+
