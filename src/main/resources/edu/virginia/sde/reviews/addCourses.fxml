@@ -30,7 +30,7 @@
         </columnConstraints>
 
 
-        <Label text="Department:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label text="Mnemonic:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
         <TextField fx:id="departmentField" maxWidth="200" promptText="e.g., CS" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
 

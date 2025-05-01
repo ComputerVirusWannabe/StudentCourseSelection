@@ -47,7 +47,7 @@ public class AddCourseController {
 
 
         if (!isValidDepartment(department)) {
-            errorLabel.setText("Department must be 2-4 letters only.");
+            errorLabel.setText("Mnemonic must be 2-4 letters only.");
             return;
         }
 
