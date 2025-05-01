@@ -18,6 +18,7 @@ List the primary contributions of each author. It is recommended to update this 
 * Created the login page
 * coded the course review page after the user logs in
 * Implemented a bit of the course search scene
+* Implemented quiality of life changes that made our app easier to use
 
 ### [Author 2 - replace this with their name]
 
