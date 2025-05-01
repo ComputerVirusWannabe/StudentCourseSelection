@@ -153,6 +153,12 @@ public class CourseSearchController implements Initializable {
         searchField.clear();
         courseTableView.setItems(allCourses);
         statusLabel.setText("Filters cleared");
+
+        // Ensure the button keeps its label
+        Button clearButton = (Button) event.getSource();
+        if (clearButton.getText() == null || clearButton.getText().isEmpty()) {
+            clearButton.setText("Clear Filter"); // Set back to default text if it's empty
+        }
     }
 
 
@@ -203,8 +209,6 @@ public class CourseSearchController implements Initializable {
         Review existingReview = db.getUserReviewForCourse(loggedInUser, selectedCourse.getId());
         if (existingReview != null) {
             statusLabel.setText("You have already reviewed this course. You can edit your review from the course view.");
-            // Optional: disable the button that triggered this
-            ((Button) event.getSource()).setDisable(true);
             return;
         }
 

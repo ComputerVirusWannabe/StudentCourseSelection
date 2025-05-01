@@ -21,7 +21,7 @@
     <HBox spacing="10" alignment="CENTER">
         <ComboBox fx:id="filterComboBox" promptText="Filter by mnemonic" maxWidth="150"/>
         <Button text="Apply Filter" onAction="#handleFilter"/>
-        <Button text="Clear Filter" onAction="#handleClearFilter"/>
+        <Button text="Clear Filter/Search" onAction="#handleClearFilter"/>
     </HBox>
 
     <TableView fx:id="courseTableView" VBox.vgrow="ALWAYS">
@@ -43,7 +43,7 @@
 
     <HBox spacing="10" alignment="CENTER">
         <Button text="My Reviews" onAction="#handleMyReviews"/>
-        <Button text="Back to Login" onAction="#handleBackToLogin"/>
+        <Button text="Log Out" onAction="#handleBackToLogin"/>
     </HBox>
 
     <Label fx:id="statusLabel" textFill="blue"/>
