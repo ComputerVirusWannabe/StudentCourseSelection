@@ -3,8 +3,7 @@
 ## Authors
 1) Jacob Diep, ejd9cn, JacobDiep04
 2) Mujtaba Jarral, vzt3wz, AgentCitrus
-3) Name, netid, [GitHub profile name]
-
+3) Vien Pham, bfb9jf, ComputerVirusWannabe
 ## To Run
 
 Run `CourseReviewsApplication.java`
@@ -26,11 +25,11 @@ List the primary contributions of each author. It is recommended to update this 
 * Database-related bug fixes
 * Controller testing and bug fixes
 
-### [Author 3 - replace this with their name]
+### Vien Pham
 
-* Author 3 contributions
-* as a bulleted list
-* each line starts with an asterisk and a space
+* Implemented the database and course search scene.
+* Implemented controllers for adding courses.
+* Fixed bugs in .fxml files. 
 
 ## Issues
 
