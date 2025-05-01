@@ -2,12 +2,12 @@
 
 ## Authors
 1) Jacob Diep, ejd9cn, JacobDiep04
-2) Name, netid, [GitHub profile name]
+2) Mujtaba Jarral, vzt3wz, AgentCitrus
 3) Name, netid, [GitHub profile name]
 
 ## To Run
 
-[Add a brief description of which .java file to run, and what vm arguments are needed]
+Run `CourseReviewsApplication.java`
 
 ## Contributions
 
@@ -20,11 +20,11 @@ List the primary contributions of each author. It is recommended to update this 
 * Implemented a bit of the course search scene
 * Implemented quiality of life changes that made our app easier to use
 
-### [Author 2 - replace this with their name]
+### Mujtaba Jarral
 
-* Author 2 contributions
-* as a bulleted list
-* each line starts with an asterisk and a space
+* FXML bug fixes
+* Database-related bug fixes
+* Controller testing and bug fixes
 
 ### [Author 3 - replace this with their name]
 
