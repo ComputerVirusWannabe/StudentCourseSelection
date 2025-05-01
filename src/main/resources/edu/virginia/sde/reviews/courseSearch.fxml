@@ -26,7 +26,6 @@
 
     <TableView fx:id="courseTableView" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="courseIdColumn" text="Course ID" prefWidth="80"/>
             <TableColumn fx:id="courseCodeColumn" text="Course Code" prefWidth="120"/>
             <TableColumn fx:id="courseNameColumn" text="Course Name" prefWidth="200"/>
             <TableColumn fx:id="departmentColumn" text="Mnemonic" prefWidth="120"/>
