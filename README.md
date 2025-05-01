@@ -1,10 +1,9 @@
 # Homework 6 - Course Review Application
 
 ## Authors
-1) Name, netid, [GitHub profile name]
+1) Jacob Diep, ejd9cn, JacobDiep04
 2) Name, netid, [GitHub profile name]
 3) Name, netid, [GitHub profile name]
-4) Name, netid, [GitHub profile name]
 
 ## To Run
 
@@ -14,11 +13,11 @@
 
 List the primary contributions of each author. It is recommended to update this with your contributions after each coding session.:
 
-### [Author 1 - replace this with their name]
+### Jacob Diep
 
-* Author 1 contributions
-* as a bulleted list
-* each line starts with an asterisk and a space
+* Created the login page
+* coded the course review page after the user logs in
+* Implemented a bit of the course search scene
 
 ### [Author 2 - replace this with their name]
 
@@ -29,12 +28,6 @@ List the primary contributions of each author. It is recommended to update this 
 ### [Author 3 - replace this with their name]
 
 * Author 3 contributions
-* as a bulleted list
-* each line starts with an asterisk and a space
-
-### [Author 4 - replace this with their name]
-
-* Author 4 contributions
 * as a bulleted list
 * each line starts with an asterisk and a space
 
