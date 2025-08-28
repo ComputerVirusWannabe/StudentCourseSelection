@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+
+<VBox spacing="15" alignment="CENTER" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.virginia.sde.reviews.MyReviewsController"
+      prefWidth="600" prefHeight="400">
+
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+
+    <Label text="My Reviews" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+
+    <TableView fx:id="myReviewsTableView" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="courseCodeColumn" text="Course Code" prefWidth="120"/>
+            <TableColumn fx:id="courseNameColumn" text="Course Name" prefWidth="200"/>
+            <TableColumn fx:id="ratingColumn" text="My Rating" prefWidth="80"/>
+            <TableColumn fx:id="timestampColumn" text="Date" prefWidth="150"/>
+        </columns>
+    </TableView>
+
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="View Course Details" onAction="#handleViewCourse"/>
+        <Button text="Back to Course Search" onAction="#handleBackToSearch"/>
+    </HBox>
+
+
+    <Label fx:id="statusLabel" textFill="blue"/>
+</VBox>
+
