@@ -1,5 +1,3 @@
-# Homework 6 - Course Review Application
-
 ## Authors
 1) Jacob Diep, ejd9cn, JacobDiep04
 2) Mujtaba Jarral, vzt3wz, AgentCitrus
