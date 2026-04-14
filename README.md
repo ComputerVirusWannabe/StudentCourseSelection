@@ -1,14 +1,9 @@
 ## Authors
-1) Jacob Diep, ejd9cn, JacobDiep04
-2) Mujtaba Jarral, vzt3wz, AgentCitrus
-3) Vien Pham, bfb9jf, ComputerVirusWannabe
-## To Run
-
-Run `CourseReviewsApplication.java`
+1) Jacob Diep, JacobDiep04
+2) Mujtaba Jarral, AgentCitrus
+3) Vien Pham, ComputerVirusWannabe
 
 ## Contributions
-
-List the primary contributions of each author. It is recommended to update this with your contributions after each coding session.:
 
 ### Jacob Diep
 
@@ -28,7 +23,3 @@ List the primary contributions of each author. It is recommended to update this 
 * Implemented the database and course search scene.
 * Implemented controllers for adding courses.
 * Fixed bugs in .fxml files. 
-
-## Issues
-
-List any known issues (bugs, incorrect behavior, etc.) at the time of submission.
